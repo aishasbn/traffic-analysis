@@ -1,0 +1,701 @@
+{
+  "author": "Aisha Sabina",
+  "role": "Computer Vision & Traffic Analyst",
+  "portfolio_title": "Traffic Vision Portfolio",
+  "total_notebooks": 7,
+  "total_images": 12,
+  "notebooks": [
+    {
+      "id": "ingest",
+      "order": 1,
+      "module_tag": "LAB 01",
+      "filename": "Ingest.ipynb",
+      "title": "Video Ingestion & Frame Sampling",
+      "subtitle": "Akuisisi stream CCTV berbasis OpenCV dan inspeksi frame awal.",
+      "summary": "Tahap awal pipeline traffic analytics untuk menghubungkan Google Drive, membuka berkas video CCTV menggunakan OpenCV VideoCapture, membaca metadata stream (FPS dan total frame), serta mengekstrak 3 frame sampel awal.",
+      "dataset": "cctv052x2004080617x00077.avi (320×240 px, 10.0 FPS, 53 frames)",
+      "method": "Video stream ingestion via cv2.VideoCapture dan frame sampling sekuensial (3 frame pertama).",
+      "tools": [
+        "OpenCV (cv2)",
+        "Google Colab Drive",
+        "cv2_imshow",
+        "PIL"
+      ],
+      "cell_stats": {
+        "total_cells": 2,
+        "markdown_cells": 0,
+        "code_cells": 2
+      },
+      "metrics": {
+        "fps": 10.0,
+        "total_frames": 53,
+        "resolution": "320×240",
+        "sampled_frames": 3
+      },
+      "tables": {},
+      "logs": [
+        "Mounted at /content/drive",
+        "Video ok. FPS: 10.0, Total: 53 frames."
+      ],
+      "images": [
+        {
+          "path": "assets/images/ingest_img_01.png",
+          "filename": "ingest_img_01.png",
+          "caption": "Frame sampel #1 dari stream CCTV (320×240 px)",
+          "cell_index": 1,
+          "output_index": 1
+        },
+        {
+          "path": "assets/images/ingest_img_02.png",
+          "filename": "ingest_img_02.png",
+          "caption": "Frame sampel #2 dari stream CCTV (320×240 px)",
+          "cell_index": 1,
+          "output_index": 2
+        },
+        {
+          "path": "assets/images/ingest_img_03.png",
+          "filename": "ingest_img_03.png",
+          "caption": "Frame sampel #3 dari stream CCTV (320×240 px)",
+          "cell_index": 1,
+          "output_index": 3
+        }
+      ]
+    },
+    {
+      "id": "model_training",
+      "order": 2,
+      "module_tag": "LAB 02",
+      "filename": "model_training.ipynb",
+      "title": "YOLOv8n Training & ONNX Export",
+      "subtitle": "Pelatihan model deteksi objek berbasis YOLOv8n dan ekspor ke format ONNX.",
+      "summary": "Melatih model YOLOv8n (129 layer, 3.15M parameter, 8.9 GFLOPs) pada dataset coco8.yaml selama 5 epoch dengan ukuran input 640×640, mengevaluasi metrik validasi per kelas, lalu mengekspor bobot terbaik (best.pt) ke format ONNX.",
+      "dataset": "coco8.yaml (4 validation images, 17 instances, 6 kelas terdeteksi saat validasi)",
+      "method": "Transfer learning YOLOv8n (5 epochs, imgsz=640, batch=16) + validasi mAP + ONNX export (opset 18).",
+      "tools": [
+        "Ultralytics YOLOv8n",
+        "PyTorch",
+        "ONNX",
+        "onnxslim",
+        "Google Colab Drive"
+      ],
+      "cell_stats": {
+        "total_cells": 2,
+        "markdown_cells": 0,
+        "code_cells": 2
+      },
+      "metrics": {
+        "epochs_completed": 5,
+        "parameters": "3,157,200",
+        "gflops": 8.9,
+        "best_pt_size_mb": 6.5,
+        "best_onnx_size_mb": 12.3,
+        "final_precision": 0.638,
+        "final_recall": 0.862,
+        "final_map50": 0.897,
+        "final_map50_95": 0.625
+      },
+      "tables": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "box_loss": 0.9657,
+            "cls_loss": 2.075,
+            "dfl_loss": 1.211,
+            "precision": 0.639,
+            "recall": 0.861,
+            "map50": 0.897,
+            "map50_95": 0.625
+          },
+          {
+            "epoch": 2,
+            "box_loss": 1.261,
+            "cls_loss": 3.335,
+            "dfl_loss": 1.246,
+            "precision": 0.639,
+            "recall": 0.861,
+            "map50": 0.897,
+            "map50_95": 0.625
+          },
+          {
+            "epoch": 3,
+            "box_loss": 1.188,
+            "cls_loss": 2.752,
+            "dfl_loss": 1.319,
+            "precision": 0.639,
+            "recall": 0.861,
+            "map50": 0.897,
+            "map50_95": 0.625
+          },
+          {
+            "epoch": 4,
+            "box_loss": 1.04,
+            "cls_loss": 2.168,
+            "dfl_loss": 1.37,
+            "precision": 0.733,
+            "recall": 0.83,
+            "map50": 0.88,
+            "map50_95": 0.618
+          },
+          {
+            "epoch": 5,
+            "box_loss": 0.9219,
+            "cls_loss": 1.877,
+            "dfl_loss": 1.481,
+            "precision": 0.733,
+            "recall": 0.83,
+            "map50": 0.88,
+            "map50_95": 0.618
+          }
+        ],
+        "validation_classes": [
+          {
+            "class": "all",
+            "images": 4,
+            "instances": 17,
+            "precision": 0.638,
+            "recall": 0.862,
+            "map50": 0.897,
+            "map50_95": 0.625
+          },
+          {
+            "class": "person",
+            "images": 3,
+            "instances": 10,
+            "precision": 0.702,
+            "recall": 0.5,
+            "map50": 0.572,
+            "map50_95": 0.289
+          },
+          {
+            "class": "dog",
+            "images": 1,
+            "instances": 1,
+            "precision": 0.429,
+            "recall": 1.0,
+            "map50": 0.995,
+            "map50_95": 0.597
+          },
+          {
+            "class": "horse",
+            "images": 1,
+            "instances": 2,
+            "precision": 0.751,
+            "recall": 1.0,
+            "map50": 0.995,
+            "map50_95": 0.596
+          },
+          {
+            "class": "elephant",
+            "images": 1,
+            "instances": 2,
+            "precision": 0.556,
+            "recall": 0.669,
+            "map50": 0.828,
+            "map50_95": 0.381
+          },
+          {
+            "class": "umbrella",
+            "images": 1,
+            "instances": 1,
+            "precision": 0.569,
+            "recall": 1.0,
+            "map50": 0.995,
+            "map50_95": 0.995
+          },
+          {
+            "class": "potted plant",
+            "images": 1,
+            "instances": 1,
+            "precision": 0.82,
+            "recall": 1.0,
+            "map50": 0.995,
+            "map50_95": 0.895
+          }
+        ]
+      },
+      "logs": [
+        "5 epochs completed in 0.009 hours.",
+        "Model summary: 129 layers, 3,157,200 parameters, 8.9 GFLOPs",
+        "ONNX: export success ✅ 2.4s, saved as best.onnx (12.3 MB)"
+      ],
+      "images": []
+    },
+    {
+      "id": "object_detection",
+      "order": 3,
+      "module_tag": "LAB 03",
+      "filename": "object_detection.ipynb",
+      "title": "Custom Object Detection Inference",
+      "subtitle": "Inferensi model terlatih (best.pt) pada video CCTV dengan anotasi Supervision.",
+      "summary": "Menjalankan inferensi menggunakan bobot hasil training (best.pt) pada 3 frame pertama video CCTV, mengonversi hasil deteksi Ultralytics ke format Supervision, serta menggambar bounding box dan label confidence score.",
+      "dataset": "cctv052x2004080617x00077.avi + bobot best.pt (traffic_custom)",
+      "method": "Frame-by-frame YOLO inference + sv.Detections.from_ultralytics + BoxAnnotator & LabelAnnotator.",
+      "tools": [
+        "Ultralytics YOLO",
+        "Supervision (sv)",
+        "OpenCV (cv2)",
+        "cv2_imshow"
+      ],
+      "cell_stats": {
+        "total_cells": 1,
+        "markdown_cells": 0,
+        "code_cells": 1
+      },
+      "metrics": {
+        "sampled_frames": 3,
+        "resolution": "320×240",
+        "model_weights": "traffic_custom/weights/best.pt"
+      },
+      "tables": {},
+      "logs": [
+        "Mounted at /content/drive",
+        "<PIL.Image.Image image mode=RGB size=320x240>",
+        "<PIL.Image.Image image mode=RGB size=320x240>",
+        "<PIL.Image.Image image mode=RGB size=320x240>"
+      ],
+      "images": [
+        {
+          "path": "assets/images/object_detection_img_01.png",
+          "filename": "object_detection_img_01.png",
+          "caption": "Hasil deteksi objek frame #1 dengan bounding box & confidence label",
+          "cell_index": 0,
+          "output_index": 1
+        },
+        {
+          "path": "assets/images/object_detection_img_02.png",
+          "filename": "object_detection_img_02.png",
+          "caption": "Hasil deteksi objek frame #2 dengan bounding box & confidence label",
+          "cell_index": 0,
+          "output_index": 2
+        },
+        {
+          "path": "assets/images/object_detection_img_03.png",
+          "filename": "object_detection_img_03.png",
+          "caption": "Hasil deteksi objek frame #3 dengan bounding box & confidence label",
+          "cell_index": 0,
+          "output_index": 3
+        }
+      ]
+    },
+    {
+      "id": "object_tracking",
+      "order": 4,
+      "module_tag": "LAB 04",
+      "filename": "object_tracking (2).ipynb",
+      "title": "Multi-Object Tracking & Density Heatmap",
+      "subtitle": "Pelacakan kendaraan lintas frame dengan ByteTrack dan pemetaan kepadatan lalu lintas.",
+      "summary": "Melakukan pelacakan multi-objek pada video lalu lintas menggunakan YOLOv8n dan ByteTrack untuk kelas kendaraan COCO (car, motorcycle, bus, truck), menampilkan jejak lintasan (trace), serta mengakumulasi titik pusat deteksi menjadi Traffic Density Heatmap.",
+      "dataset": "traffic_sample.mp4 (Intel IoT DevKit car-detection.mp4, 2.68 MB, 377 frames)",
+      "method": "YOLOv8n + ByteTrack (conf=0.1, classes=[2,3,5,7]) + TraceAnnotator + akumulasi heatmap cv2.circle & COLORMAP_JET.",
+      "tools": [
+        "Ultralytics YOLOv8n",
+        "ByteTrack",
+        "Supervision 0.30.0",
+        "OpenCV",
+        "NumPy",
+        "Matplotlib",
+        "FFmpeg"
+      ],
+      "cell_stats": {
+        "total_cells": 8,
+        "markdown_cells": 3,
+        "code_cells": 5
+      },
+      "metrics": {
+        "total_vehicles_tracked": 7,
+        "processing_time_sec": 55.65,
+        "processing_fps": 6.8,
+        "video_size_mb": 2.68,
+        "total_frames": 377
+      },
+      "tables": {},
+      "logs": [
+        "Download sukses: traffic_sample.mp4 (2.68 MB)",
+        "Processed frame 50/377...",
+        "Processed frame 100/377...",
+        "Processed frame 150/377...",
+        "Processed frame 200/377...",
+        "Processed frame 250/377...",
+        "Processed frame 300/377...",
+        "Processed frame 350/377...",
+        "Total kendaraan terdeteksi: 7",
+        "Waktu proses: 55.65 detik (6.8 FPS)"
+      ],
+      "images": [
+        {
+          "path": "assets/images/object_tracking_img_01.png",
+          "filename": "object_tracking_img_01.png",
+          "caption": "Traffic Density Heatmap hasil akumulasi koordinat pusat kendaraan pada background frame",
+          "cell_index": 7,
+          "output_index": 0
+        }
+      ]
+    },
+    {
+      "id": "vehicle_counting",
+      "order": 5,
+      "module_tag": "LAB 05",
+      "filename": "vehicle_counting.ipynb",
+      "title": "LineZone & PolygonZone Counting",
+      "subtitle": "Penghitungan arus kendaraan (IN/OUT) dan okupansi area jalan berbasis zona virtual.",
+      "summary": "Mengimplementasikan dua metode penghitungan kendaraan pada video jalan raya: LineZone pada ketinggian 65% frame untuk menghitung arus masuk/keluar (IN/OUT), serta PolygonZone berbentuk trapesium untuk memantau jumlah kendaraan di dalam area jalur.",
+      "dataset": "vehicles.mp4 (Roboflow Supervision sample, 33.71 MB)",
+      "method": "YOLOv8n + ByteTrack + sv.LineZone (BOTTOM_CENTER) & sv.PolygonZone occupancy counting.",
+      "tools": [
+        "Ultralytics YOLOv8n",
+        "Supervision",
+        "OpenCV",
+        "NumPy",
+        "FFmpeg"
+      ],
+      "cell_stats": {
+        "total_cells": 8,
+        "markdown_cells": 3,
+        "code_cells": 5
+      },
+      "metrics": {
+        "line_in": 3,
+        "line_out": 5,
+        "line_total": 8,
+        "video_size_mb": 33.71
+      },
+      "tables": {},
+      "logs": [
+        "Status: Video siap (33.71 MB)",
+        "Selesai! IN=3, OUT=5",
+        "Selesai PolygonZone!"
+      ],
+      "images": []
+    },
+    {
+      "id": "turn_analytics",
+      "order": 6,
+      "module_tag": "MODUL 06",
+      "filename": "Modul_06_Turn_Analytics_(3)_(1) (1).ipynb",
+      "title": "Intersection Turn Analytics",
+      "subtitle": "Klasifikasi manuver belok kendaraan di persimpangan 4-arah berbasis State Machine.",
+      "summary": "Menganalisis pergerakan kendaraan di persimpangan empat arah (North, South, East, West) menggunakan YOLOv8s (imgsz=1280) + ByteTrack dan State Machine (UNKNOWN → ENTERED → COMPLETED) untuk mengklasifikasikan arah Straight, Left, Right, dan U-Turn beserta ekspor turn_records.csv.",
+      "dataset": "cctv.mp4 (98.7 MB, 2304×1440 px @ 22.8 FPS, 1448 frames)",
+      "method": "YOLOv8s + ByteTrack + 4-Way Entry/Exit Polygon Zones + TurnAnalyzer State Machine.",
+      "tools": [
+        "Ultralytics YOLOv8s",
+        "ByteTrack",
+        "Supervision",
+        "OpenCV",
+        "Pandas",
+        "Matplotlib",
+        "FFmpeg"
+      ],
+      "cell_stats": {
+        "total_cells": 9,
+        "markdown_cells": 0,
+        "code_cells": 9
+      },
+      "metrics": {
+        "straight": 32,
+        "left": 19,
+        "right": 0,
+        "uturn": 0,
+        "total_turns": 51,
+        "resolution": "2304x1440",
+        "fps": 22.8,
+        "total_frames": 1448,
+        "processing_time_sec": 158.4
+      },
+      "tables": {
+        "turn_records_sample": [
+          {
+            "tracker_id": 207,
+            "entry_zone": "west",
+            "exit_zone": "north",
+            "turn_type": "left",
+            "entry_time_sec": 2.59,
+            "exit_time_sec": 6.18,
+            "duration_sec": 3.6
+          },
+          {
+            "tracker_id": 164,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 2.15,
+            "exit_time_sec": 7.5,
+            "duration_sec": 5.35
+          },
+          {
+            "tracker_id": 552,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 8.73,
+            "exit_time_sec": 8.94,
+            "duration_sec": 0.22
+          },
+          {
+            "tracker_id": 432,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 9.34,
+            "exit_time_sec": 9.87,
+            "duration_sec": 0.53
+          },
+          {
+            "tracker_id": 455,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 10.44,
+            "exit_time_sec": 10.61,
+            "duration_sec": 0.18
+          },
+          {
+            "tracker_id": 296,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 4.12,
+            "exit_time_sec": 11.88,
+            "duration_sec": 7.76
+          },
+          {
+            "tracker_id": 497,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 11.53,
+            "exit_time_sec": 11.88,
+            "duration_sec": 0.35
+          },
+          {
+            "tracker_id": 651,
+            "entry_zone": "west",
+            "exit_zone": "north",
+            "turn_type": "left",
+            "entry_time_sec": 10.7,
+            "exit_time_sec": 14.6,
+            "duration_sec": 3.9
+          },
+          {
+            "tracker_id": 423,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 7.41,
+            "exit_time_sec": 14.82,
+            "duration_sec": 7.41
+          },
+          {
+            "tracker_id": 826,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 14.51,
+            "exit_time_sec": 14.95,
+            "duration_sec": 0.44
+          },
+          {
+            "tracker_id": 952,
+            "entry_zone": "east",
+            "exit_zone": "south",
+            "turn_type": "left",
+            "entry_time_sec": 16.75,
+            "exit_time_sec": 17.23,
+            "duration_sec": 0.48
+          },
+          {
+            "tracker_id": 736,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 13.55,
+            "exit_time_sec": 21.0,
+            "duration_sec": 7.45
+          },
+          {
+            "tracker_id": 885,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 15.43,
+            "exit_time_sec": 23.37,
+            "duration_sec": 7.94
+          },
+          {
+            "tracker_id": 947,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 18.94,
+            "exit_time_sec": 25.74,
+            "duration_sec": 6.8
+          },
+          {
+            "tracker_id": 1188,
+            "entry_zone": "north",
+            "exit_zone": "south",
+            "turn_type": "straight",
+            "entry_time_sec": 21.31,
+            "exit_time_sec": 27.49,
+            "duration_sec": 6.18
+          }
+        ]
+      },
+      "logs": [
+        "✅ Video dataset siap digunakan: /content/drive/MyDrive/Workshop Visi Komputer/TUGAS 6/cctv.mp4 (98.7 MB)",
+        "[*] Video input: 2304x1440 @ 22.8 FPS, total 1448 frames",
+        "​✨ Selesai dalam 158.4 detik! Output tersimpan di: output_turn_analytics.mp4",
+        "Straight  : 32",
+        "Left      : 19",
+        "Total Belokan Terdeteksi: 51"
+      ],
+      "images": [
+        {
+          "path": "assets/images/turn_analytics_img_01.png",
+          "filename": "turn_analytics_img_01.png",
+          "caption": "Diagram pie distribusi arah belok kendaraan (Straight 32 vs Left 19)",
+          "cell_index": 5,
+          "output_index": 2
+        },
+        {
+          "path": "assets/images/turn_analytics_img_02.png",
+          "filename": "turn_analytics_img_02.png",
+          "caption": "Visualisasi overlay 4-way entry/exit zones pada frame persimpangan CCTV",
+          "cell_index": 6,
+          "output_index": 0
+        }
+      ]
+    },
+    {
+      "id": "speed_estimation",
+      "order": 7,
+      "module_tag": "MODUL 07",
+      "filename": "Tugas_Modul_07_Speed_Estimation_(1) (2).ipynb",
+      "title": "Homography Speed Estimation",
+      "subtitle": "Estimasi kecepatan kendaraan (km/jam) dengan Perspective Transform & EMA Smoothing.",
+      "summary": "Mengonversi koordinat piksel kamera CCTV ke koordinat dunia nyata (14m × 25m) menggunakan Homography Matrix 3×3, menghitung kecepatan tiap kendaraan dengan EMA smoothing dan sanity check, mendeteksi pelanggaran batas kecepatan (50 km/jam) dengan hysteresis ±5 km/jam, serta menghasilkan statistik persentil.",
+      "dataset": "cctv.mp4 (49.9 MB, 2304×1440 px @ 20.42 FPS, 762 frames, ~37.3 detik)",
+      "method": "Homography Perspective Transform + YOLOv8n + ByteTrack + RobustSpeedEstimator (EMA α=0.3) + SpeedingDetector (hysteresis ±5 km/h).",
+      "tools": [
+        "Ultralytics YOLOv8n",
+        "ByteTrack",
+        "Supervision",
+        "OpenCV",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "FFmpeg"
+      ],
+      "cell_stats": {
+        "total_cells": 16,
+        "markdown_cells": 8,
+        "code_cells": 8
+      },
+      "metrics": {
+        "unique_vehicles": 6,
+        "total_samples": 375,
+        "mean_kmh": 21.02,
+        "median_kmh": 20.51,
+        "stdev_kmh": 5.99,
+        "min_kmh": 9.9,
+        "max_kmh": 40.46,
+        "p85_kmh": 25.47,
+        "p95_kmh": 34.38,
+        "speeding_events": 0,
+        "total_frames": 762,
+        "processing_time_sec": 165.7,
+        "processing_fps": 4.6,
+        "speed_limit_kmh": 50.0,
+        "reprojection_error_m": 0.0
+      },
+      "tables": {
+        "speed_records": [
+          {
+            "tracker_id": 45,
+            "avg_speed_kmh": 36.0,
+            "median_speed_kmh": 36.0,
+            "max_speed_kmh": 40.5,
+            "min_speed_kmh": 32.5,
+            "samples": 24,
+            "exceeded_limit": false
+          },
+          {
+            "tracker_id": 48,
+            "avg_speed_kmh": 24.4,
+            "median_speed_kmh": 24.7,
+            "max_speed_kmh": 27.9,
+            "min_speed_kmh": 19.4,
+            "samples": 35,
+            "exceeded_limit": false
+          },
+          {
+            "tracker_id": 52,
+            "avg_speed_kmh": 23.1,
+            "median_speed_kmh": 22.8,
+            "max_speed_kmh": 28.3,
+            "min_speed_kmh": 13.1,
+            "samples": 36,
+            "exceeded_limit": false
+          },
+          {
+            "tracker_id": 47,
+            "avg_speed_kmh": 22.5,
+            "median_speed_kmh": 22.2,
+            "max_speed_kmh": 27.0,
+            "min_speed_kmh": 18.8,
+            "samples": 39,
+            "exceeded_limit": false
+          },
+          {
+            "tracker_id": 40,
+            "avg_speed_kmh": 18.3,
+            "median_speed_kmh": 17.8,
+            "max_speed_kmh": 21.6,
+            "min_speed_kmh": 16.2,
+            "samples": 47,
+            "exceeded_limit": false
+          },
+          {
+            "tracker_id": 5,
+            "avg_speed_kmh": 14.3,
+            "median_speed_kmh": 14.5,
+            "max_speed_kmh": 17.9,
+            "min_speed_kmh": 9.9,
+            "samples": 59,
+            "exceeded_limit": false
+          }
+        ]
+      },
+      "logs": [
+        "🖥️  Device aktif: CPU (Disarankan aktifkan GPU T4 agar lebih cepat)",
+        "📹 Metadata Video : 2304x1440 px | 20.42 FPS | 762 frames (~37.3 detik)",
+        "📏 Max Error: 0.000000 m (Toleransi < 0.1 m) -> VALID ✅",
+        "🎉 Selesai memproses 762 frame dalam 165.7 detik (4.6 FPS)!",
+        "🚨 Tercatat 0 event speeding -> tersimpan di speeding_events.csv"
+      ],
+      "images": [
+        {
+          "path": "assets/images/speed_estimation_img_01.png",
+          "filename": "speed_estimation_img_01.png",
+          "caption": "Kalibrasi trapezoid jalan dan hasil transformasi Bird's Eye View (14m × 25m)",
+          "cell_index": 5,
+          "output_index": 1
+        },
+        {
+          "path": "assets/images/speed_estimation_img_02.png",
+          "filename": "speed_estimation_img_02.png",
+          "caption": "Cuplikan 4 keyframe hasil estimasi kecepatan dengan HUD statistik dan mini radar",
+          "cell_index": 11,
+          "output_index": 2
+        },
+        {
+          "path": "assets/images/speed_estimation_img_03.png",
+          "filename": "speed_estimation_img_03.png",
+          "caption": "Distribusi kecepatan kendaraan (Histogram & Boxplot) serta batas 50 km/jam",
+          "cell_index": 13,
+          "output_index": 3
+        }
+      ]
+    }
+  ]
+}
