@@ -8,7 +8,7 @@
     {
       "id": "ingest",
       "order": 1,
-      "module_tag": "LAB 01",
+      "module_tag": "MODUL 01",
       "filename": "Ingest.ipynb",
       "title": "Video Ingestion & Frame Sampling",
       "subtitle": "Akuisisi stream CCTV berbasis OpenCV dan inspeksi frame awal.",
@@ -64,7 +64,7 @@
     {
       "id": "model_training",
       "order": 2,
-      "module_tag": "LAB 02",
+      "module_tag": "MODUL 02",
       "filename": "model_training.ipynb",
       "title": "YOLOv8n Training & ONNX Export",
       "subtitle": "Pelatihan model deteksi objek berbasis YOLOv8n dan ekspor ke format ONNX.",
@@ -223,7 +223,7 @@
     {
       "id": "object_detection",
       "order": 3,
-      "module_tag": "LAB 03",
+      "module_tag": "MODUL 03",
       "filename": "object_detection.ipynb",
       "title": "Custom Object Detection Inference",
       "subtitle": "Inferensi model terlatih (best.pt) pada video CCTV dengan anotasi Supervision.",
@@ -280,7 +280,7 @@
     {
       "id": "object_tracking",
       "order": 4,
-      "module_tag": "LAB 04",
+      "module_tag": "MODUL 04",
       "filename": "object_tracking (2).ipynb",
       "title": "Multi-Object Tracking & Density Heatmap",
       "subtitle": "Pelacakan kendaraan lintas frame dengan ByteTrack dan pemetaan kepadatan lalu lintas.",
@@ -334,7 +334,7 @@
     {
       "id": "vehicle_counting",
       "order": 5,
-      "module_tag": "LAB 05",
+      "module_tag": "MODUL 05",
       "filename": "vehicle_counting.ipynb",
       "title": "LineZone & PolygonZone Counting",
       "subtitle": "Penghitungan arus kendaraan (IN/OUT) dan okupansi area jalan berbasis zona virtual.",

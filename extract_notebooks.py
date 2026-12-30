@@ -24,7 +24,7 @@ NOTEBOOK_CATALOG: List[Dict[str, Any]] = [
         "filename": "Ingest.ipynb",
         "id": "ingest",
         "order": 1,
-        "module_tag": "LAB 01",
+        "module_tag": "MODUL 01",
         "title": "Video Ingestion & Frame Sampling",
         "subtitle": "Akuisisi stream CCTV berbasis OpenCV dan inspeksi frame awal.",
         "summary": (
@@ -45,7 +45,7 @@ NOTEBOOK_CATALOG: List[Dict[str, Any]] = [
         "filename": "model_training.ipynb",
         "id": "model_training",
         "order": 2,
-        "module_tag": "LAB 02",
+        "module_tag": "MODUL 02",
         "title": "YOLOv8n Training & ONNX Export",
         "subtitle": "Pelatihan model deteksi objek berbasis YOLOv8n dan ekspor ke format ONNX.",
         "summary": (
@@ -62,7 +62,7 @@ NOTEBOOK_CATALOG: List[Dict[str, Any]] = [
         "filename": "object_detection.ipynb",
         "id": "object_detection",
         "order": 3,
-        "module_tag": "LAB 03",
+        "module_tag": "MODUL 03",
         "title": "Custom Object Detection Inference",
         "subtitle": "Inferensi model terlatih (best.pt) pada video CCTV dengan anotasi Supervision.",
         "summary": (
@@ -83,7 +83,7 @@ NOTEBOOK_CATALOG: List[Dict[str, Any]] = [
         "filename": "object_tracking (2).ipynb",
         "id": "object_tracking",
         "order": 4,
-        "module_tag": "LAB 04",
+        "module_tag": "MODUL 04",
         "title": "Multi-Object Tracking & Density Heatmap",
         "subtitle": "Pelacakan kendaraan lintas frame dengan ByteTrack dan pemetaan kepadatan lalu lintas.",
         "summary": (
@@ -102,7 +102,7 @@ NOTEBOOK_CATALOG: List[Dict[str, Any]] = [
         "filename": "vehicle_counting.ipynb",
         "id": "vehicle_counting",
         "order": 5,
-        "module_tag": "LAB 05",
+        "module_tag": "MODUL 05",
         "title": "LineZone & PolygonZone Counting",
         "subtitle": "Penghitungan arus kendaraan (IN/OUT) dan okupansi area jalan berbasis zona virtual.",
         "summary": (

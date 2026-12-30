@@ -64,14 +64,48 @@ header[data-testid="stHeader"] {
 
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background: rgba(250, 249, 246, 0.86) !important;
+    background: rgba(250, 249, 246, 0.88) !important;
     backdrop-filter: blur(18px);
     border-right: 1px solid var(--card-border);
 }
 
-section[data-testid="stSidebar"] * {
+/* Do NOT override Material Icon font-family (prevents 'keyboard_double_arrow_left' text bug) */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] .stMarkdown {
     color: var(--ink-primary);
     font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 0.25rem;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 0.38rem 0.55rem;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+    font-size: 0.88rem;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(109, 91, 208, 0.07);
+}
+
+.sidebar-footnote {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.sidebar-footnote code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.67rem;
+    padding: 0.06rem 0.28rem;
+    border-radius: 4px;
+    background: rgba(30, 27, 24, 0.05);
+    color: var(--ink-secondary);
 }
 
 /* Typography */
@@ -269,7 +303,7 @@ def render_overview(data: Dict[str, Any]) -> None:
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card("MODUL NOTEBOOK", str(data["total_notebooks"]), "Lab 01 – Modul 07")
+        render_kpi_card("MODUL NOTEBOOK", str(data["total_notebooks"]), "Modul 01 – Modul 07")
     with c2:
         render_kpi_card("VISUALISASI OUTPUT", str(data["total_images"]), "Diekstrak ke assets/images")
     with c3:
@@ -696,18 +730,33 @@ def main() -> None:
         )
         st.divider()
 
-        nav_options = ["Overview / Landing Page"] + [
-            f"{nb['module_tag']} · {nb['title']}" for nb in notebooks
+        nav_menu_labels = {
+            "ingest": "01 · Video Ingestion",
+            "model_training": "02 · YOLOv8n Training",
+            "object_detection": "03 · Object Detection",
+            "object_tracking": "04 · Object Tracking",
+            "vehicle_counting": "05 · Vehicle Counting",
+            "turn_analytics": "06 · Turn Analytics",
+            "speed_estimation": "07 · Speed Estimation",
+        }
+        nav_options = ["00 · Overview"] + [
+            nav_menu_labels.get(nb["id"], f"{nb['order']:02d} · {nb['title']}")
+            for nb in notebooks
         ]
         selected = st.radio("Navigasi Modul", nav_options, label_visibility="collapsed")
 
         st.divider()
-        st.caption(
-            "Seluruh data diekstrak secara statis dari 7 file `.ipynb` melalui "
-            "`extract_notebooks.py` tanpa eksekusi ulang model."
+        st.markdown(
+            """
+            <div class="sidebar-footnote">
+                Seluruh data diekstrak secara statis dari 7 file <code>.ipynb</code> melalui
+                <code>extract_notebooks.py</code> tanpa eksekusi ulang model.
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-    if selected == "Overview / Landing Page":
+    if selected == "00 · Overview":
         render_overview(data)
     else:
         idx = nav_options.index(selected) - 1
